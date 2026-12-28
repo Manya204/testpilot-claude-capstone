@@ -45,4 +45,6 @@ Thumbs.db
 # MCP runtime artifacts
 .playwright-mcp/
 
-.github/hooks/logs/
+.github/hooks/logs/.claude/settings.local.json
+.claude/hooks/audit.jsonl
+.claude/hooks/__pycache__/
