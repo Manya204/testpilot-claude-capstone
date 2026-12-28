@@ -1,35 +1,63 @@
-# TestPilot Claude Capstone
+# TestPilot Claude Code Capstone
 
-## Context
-Reuse the existing TestPilot application as the baseline.
+## Project context
+
+TestPilot is an existing quality engineering and test
+management platform reused from the GitHub Copilot capstone.
+
 Baseline commit: 2a49d66.
-Implement the Release Readiness Dashboard through Jira story TPC-1.
+Baseline tag: claude-baseline.
 
-## Technology
-React, TypeScript, FastAPI, SQLite, Pytest, Vitest,
-Playwright and GitHub Actions.
+The current capstone focuses on Claude Code proficiency,
+agent orchestration, MCP integrations, reusable skills,
+project instructions, hooks and responsible AI workflows.
+
+Preserve existing application functionality.
+Implement new features only when explicitly approved.
+Jira story TPC-1 is a future enhancement.
+
+## Technology stack
+
+- React and TypeScript
+- Python FastAPI
+- SQLite
+- Pytest, Vitest and Playwright
+- GitHub Actions
 
 ## Engineering workflow
-- Retrieve Jira requirements using Atlassian MCP.
-- Delegate analysis to Architect.
-- Obtain human approval before implementation.
-- Delegate implementation to Developer.
-- Run QA and Security reviews independently and in parallel when possible.
-- Delegate CI validation to DevOps and documentation to Documentation.
-- Obtain approval before creating a PR using GitHub MCP.
-- Verify CI and update Jira only after approval.
 
-## Project boundaries
-- Preserve the existing application and API contracts.
-- Consult AGENTS.md and existing engineering instructions where relevant.
+1. Retrieve assigned Jira requirements through Atlassian MCP.
+2. Delegate analysis to the Architect.
+3. Obtain human approval.
+4. Delegate approved implementation to the Developer.
+5. Delegate independent QA and Security reviews.
+6. Validate CI through DevOps.
+7. Maintain documentation and traceability.
+8. Obtain approval before external write operations.
+
+## Project rules
+
+- Follow AGENTS.md and applicable .claude/rules files.
+- Reuse existing code, tests and architecture.
+- Keep changes limited to the approved requirement.
 - Use synthetic data only.
-- Do not expose credentials or corporate information.
+- Never expose secrets or corporate information.
 - Never modify or push to upstream.
-- Never commit, push, merge or change Jira without approval.
-- Never fabricate agent execution, MCP calls or test results.
-- Clearly distinguish inherited Copilot work from new Claude contributions.
+- Never commit, push, merge or update Jira without approval.
+- Never fabricate tool calls, agent activity or test results.
+- Distinguish inherited application functionality from new work.
 
 ## Verification
-Backend: .\.venv\Scripts\python.exe -m pytest backend/tests -q
-Frontend: npm run typecheck, npm test, npm run build (from frontend/)
-E2E: pytest (from automation/e2e/ using the project virtual environment)
+
+Backend from repository root:
+.\.venv\Scripts\python.exe -m pytest backend/tests -q
+
+Frontend from frontend/:
+npm run typecheck
+npm test
+npm run build
+
+Browser tests from automation/e2e/:
+..\..\.venv\Scripts\python.exe -m pytest -v
+
+Keep baseline evidence separate from new execution evidence.

@@ -3,10 +3,16 @@ paths:
   - "frontend/**"
 ---
 
-# Frontend rules
+# Frontend Development Standards
 
-Consult the existing frontend engineering instructions.
-Use React and TypeScript with existing API abstractions.
-Handle loading, empty and error states.
-Preserve accessibility and role-based navigation.
-Never hardcode credentials.
+- Use React functional components and hooks.
+- Prefer reusable and modular components.
+- Use named exports for reusable components.
+- Maintain consistent component naming conventions.
+- Implement loading, empty and error states.
+- Validate user input before submission.
+- Use accessible labels and semantic HTML.
+- Ensure keyboard navigation is supported.
+- Separate API communication from presentation logic.
+- Do not hardcode backend URLs or credentials.
+- Add relevant tests for user-facing functionality.

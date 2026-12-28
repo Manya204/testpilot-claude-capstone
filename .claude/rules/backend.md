@@ -3,9 +3,16 @@ paths:
   - "backend/**"
 ---
 
-# Backend rules
+# Backend Development Standards
 
-Consult the existing backend engineering instructions.
-Follow FastAPI conventions and the documented API contract.
-Use parameterized SQL and enforce server-side authorization.
-Add regression tests for new functionality.
+- Follow PEP 8 coding conventions.
+- Use Python type hints for function parameters and return values.
+- Add docstrings to public functions.
+- Use FastAPI and Pydantic for REST APIs and validation.
+- Separate API routes, business logic and database access.
+- Use parameterized database queries.
+- Return appropriate HTTP status codes.
+- Handle exceptions without exposing internal details.
+- Validate all external input.
+- Include relevant unit and API tests.
+- Never hardcode credentials.
