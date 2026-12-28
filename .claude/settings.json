@@ -1,0 +1,44 @@
+﻿{
+  "permissions": {
+    "defaultMode": "default",
+    "ask": [
+      "Bash(git commit *)",
+      "Bash(git push *)",
+      "Bash(git merge *)",
+      "Bash(gh *)",
+      "mcp__github__*",
+      "mcp__atlassian__*"
+    ],
+    "deny": [
+      "Bash(git push upstream)",
+      "Bash(git push upstream *)",
+      "Bash(git push --force *)",
+      "Bash(git reset --hard *)",
+      "Bash(git clean -fd *)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"${CLAUDE_PROJECT_DIR}/.claude/hooks/policy.py\""
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Agent|Task|mcp__.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"${CLAUDE_PROJECT_DIR}/.claude/hooks/policy.py\""
+          }
+        ]
+      }
+    ]
+  }
+}

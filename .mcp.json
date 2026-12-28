@@ -1,0 +1,39 @@
+﻿{
+    "mcpServers":  {
+                       "atlassian":  {
+                                         "type":  "http",
+                                         "url":  "https://mcp.atlassian.com/v2/mcp"
+                                     },
+                       "playwright":  {
+                                          "type":  "stdio",
+                                          "command":  "cmd.exe",
+                                          "args":  [
+                                                       "/c",
+                                                       "npx",
+                                                       "-y",
+                                                       "@playwright/mcp@latest",
+                                                       "--isolated"
+                                                   ],
+                                          "env":  {
+
+                                                  }
+                                      },
+                       "testpilot":  {
+                                         "type":  "stdio",
+                                         "command":  "python",
+                                         "args":  [
+                                                      "mcp-servers/testpilot-mcp/server.py"
+                                                  ],
+                                         "env":  {
+
+                                                 }
+                                     },
+                       "github":  {
+                                      "url":  "https://api.githubcopilot.com/mcp/",
+                                      "headers":  {
+                                                      "Authorization":  "Bearer ${TESTPILOT_GITHUB_PAT}"
+                                                  },
+                                      "type":  "http"
+                                  }
+                   }
+}
